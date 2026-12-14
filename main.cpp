@@ -143,8 +143,8 @@ int main(int, char**) {
 
   printout(vvec);
 
-  std::cerr << memstat(p) << "\n";
-  std::cerr << memstat(p2) << "\n";
+  std::cerr << mem::Size{mem::memstat(p)} << "\n";
+  std::cerr << mem::Size{mem::memstat(p2)} << "\n";
 
   std::vector<Person2> vp2{p2, p2};
   printout(vp2);

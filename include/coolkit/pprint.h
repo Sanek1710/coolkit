@@ -7,9 +7,18 @@
 #include <cxxabi.h>
 #endif
 
+#include <cstdlib>
+#include <iomanip>
+#include <iostream>
+#include <iterator>
 #include <optional>
+#include <sstream>
+#include <string>
+#include <string_view>
 #include <tuple>
 #include <type_traits>
+#include <typeinfo>
+#include <utility>
 
 #include "ansi.h"
 #include "indentos.h"
@@ -144,9 +153,9 @@ constexpr bool is_memstattable_v = is_memstattable<T>::value;
 
 template <typename T>
 void print_memstat(PrintContext ctx, const T& val) {
-  if constexpr (is_memstattable_v<T>) {
+  if constexpr (is_memstattable_v<T> && mem::has_stat_v<T>) {
     if (ctx.colors) ctx.os << Theme::color_memstat;
-    ctx.os << "<" << memstat(val) << ">";
+    ctx.os << "<" << mem::Size{mem::memstat(val)} << ">";
     if (ctx.colors) ctx.os << Theme::color_reset;
   }
 }
