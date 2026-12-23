@@ -201,7 +201,7 @@ constexpr auto bright_cyan    = SGR{bright_base + color::cyan};
 constexpr auto bright_white   = SGR{bright_base + color::white};
 // clang-format on
 
-constexpr auto c8bit(int value) { return SGR{base + color::set, value}; }
+constexpr auto c8bit(int value) { return SGR{base + color::set, 5, value}; }
 constexpr auto rgb(int r, int g, int b) {
   return SGR{base + color::set, 2, r, g, b};
 }

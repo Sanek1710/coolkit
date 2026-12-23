@@ -15,8 +15,13 @@ struct Stat<std::deque<T, A>> {
   static size_t memstatf(const std::deque<T, A> &deq,
                         eval_elem_mem_t &&eval_elem_mem) {
     size_t size = sizeof(std::deque<T, A>);
-    constexpr size_t block_size = 512;
-    size += ~(deq.size() * sizeof(T) - 1) % block_size;
+    constexpr size_t block_bytes = 512;
+    constexpr size_t elem_bytes = sizeof(T);
+    constexpr size_t elems_per_block =
+        block_bytes / elem_bytes > 0 ? block_bytes / elem_bytes : 1;
+    const size_t blocks =
+        (deq.size() + elems_per_block - 1) / elems_per_block;
+    size += blocks * elems_per_block * elem_bytes - deq.size() * elem_bytes;
 
     for (const auto &elem : deq) size += (eval_elem_mem)(elem);
 

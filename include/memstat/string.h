@@ -14,7 +14,7 @@ struct Stat<std::basic_string<C, T, A>> {
   static size_t memstat(const std::basic_string<C, T, A> &str) {
     static const size_t sso_length = std::basic_string<C, T, A>{}.capacity();
     size_t size = sizeof(std::basic_string<C, T, A>);
-    if (str.capacity() > sso_length) size += str.capacity() * sizeof(C);
+    if (str.capacity() > sso_length) size += (str.capacity() + 1) * sizeof(C);
     return size;
   }
 };
